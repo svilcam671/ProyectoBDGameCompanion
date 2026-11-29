@@ -48,6 +48,25 @@ class Usuario {
     }
 
     /**
+     * Comprueba que existe un usuario con ese nombre y que la contraseña es correcta
+     *
+     * @param string $nombre nombre de usuario
+     * @param string $contrasenia contraseña sin cifrar que llega del formulario
+     * @return boolean true si existe el usuario y la contraseña es correcta, false en otro caso
+     */
+    public function esValido(string $nombre, string $contrasenia): bool {
+        $usuario = $this->buscarNombre($nombre);
+
+        if ($usuario === null)
+            return false;
+
+        if (!password_verify($contrasenia, $usuario["password_hash"]))
+            return false;
+
+        return true;
+    }
+
+    /**
      * Funcion para comprobar que existe un usuario, comprobando que exista el nombre o el email en la base de datos
      *
      * @param string $nombre cadena con el nombre de usuario
