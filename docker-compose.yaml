@@ -44,12 +44,12 @@ services:
     # variables de la imagen oficial de mysql que se leen al arrancar la primera vez
     environment:
       # contraseña del root
-      MYSQL_ROOT_PASSWORD: root_pass
+      MYSQL_ROOT_PASSWORD: root1234
       # crea la base de datos
       MYSQL_DATABASE: game_companion
       # crea un usuario normal con una contraseña y permisos totales sobre la base de datos
-      MYSQL_USER: companion_user
-      MYSQL_PASSWORD: companion_pass
+      MYSQL_USER: usuario
+      MYSQL_PASSWORD: usuario1234
     # creamos un volumen para guardar los datos y no se pierdan
     volumes:
       - db_data:/var/lib/mysql
