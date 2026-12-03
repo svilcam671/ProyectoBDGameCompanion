@@ -67,6 +67,28 @@ services:
     restart: unless-stopped
     networks:
       - backend
+
+  # ------------------------------------------------------------
+  # SERVICIO PHPMYADMIN: para ver y gestionar la base de datos desde el navegador
+  # ------------------------------------------------------------
+  phpmyadmin:
+    # uso la imagen oficial tal cual, no hace falta dockerfile porque no le añado nada
+    image: phpmyadmin:5.2
+    # publico el puerto 80 del contenedor en el 8081 de mi equipo -> http://localhost:8081
+    ports:
+      - "8081:80"
+    # le indico el nombre del servicio de la base de datos a la que se tiene que conectar
+    environment:
+      PMA_HOST: db
+    # espero a que la base de datos este funcionando antes de arrancar
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    # en la misma red que la base de datos para poder encontrarla por su nombre
+    networks:
+      - backend
+    
 # declara el volumen con nombre que usa db
 volumes:
   db_data:
