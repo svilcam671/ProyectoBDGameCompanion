@@ -39,9 +39,10 @@ Hace tres cosas:
 ```powershell
 docker-compose up -d --build
 ```
-phpMyAdmin (para ver la base de datos): <http://localhost:8081>, usuario `usuario` y contraseña `usuario1234`.
 
 Abre <http://localhost:8080>.
+
+phpMyAdmin (para ver la base de datos): <http://localhost:8081>, usuario `usuario` y contraseña `usuario1234`.
 
 ## Usuario de prueba
 
