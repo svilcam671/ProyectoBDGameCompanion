@@ -1,8 +1,5 @@
 <?php
 
-// cargamos la clase BD
-require_once __DIR__ . "/BD.php";
-
 /**
  * Clase usuario para la gestion de usuarios de la base de datos
  */

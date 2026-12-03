@@ -1,6 +1,4 @@
 <?php
-// cargamos la clase BD
-require_once __DIR__ . "/BD.php";
 
 /**
  * Clase catalogo para obtener las razas, clases y rulesets guardados en la base de datos

@@ -1,0 +1,295 @@
+/* ---------- General ---------- */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #12151c;
+    color: #e4e6eb;
+}
+
+a {
+    color: #f0b232;
+}
+
+h2 {
+    color: #f0b232;
+    margin-top: 10px;
+}
+
+/* ---------- Estructura: el pie siempre abajo ---------- */
+#documento {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* el contenido ocupa todo el espacio libre y empuja el pie hacia abajo */
+#documento > div:not([id]) {
+    flex: 1;
+    padding: 0 30px 30px 30px;
+}
+
+/* ---------- Cabecera ---------- */
+header {
+    background-color: #0b0d12;
+    padding: 18px 30px;
+    border-bottom: 3px solid #f0b232;
+}
+
+#titulo {
+    margin: 0;
+    color: #f0b232;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+/* ---------- Barra de login ---------- */
+#barraLogin {
+    background-color: #1a1e27;
+    color: #a0a6b1;
+    text-align: right;
+    padding: 8px 30px;
+    font-size: 14px;
+}
+
+#barraLogin p {
+    margin: 0;
+}
+
+#barraLogin a {
+    color: #f0b232;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+#barraLogin a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Menu ---------- */
+#barraMenu {
+    background-color: #1a1e27;
+    padding: 10px 30px;
+    border-bottom: 1px solid #2c323e;
+}
+
+#barraMenu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#barraMenu li {
+    display: inline-block;
+    margin-right: 5px;
+}
+
+#barraMenu a {
+    display: inline-block;
+    padding: 8px 16px;
+    color: #e4e6eb;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+#barraMenu a:hover {
+    background-color: #f0b232;
+    color: #12151c;
+}
+
+/* ---------- Barra de ubicacion ---------- */
+#barraUbicacion {
+    padding: 12px 30px;
+    font-size: 13px;
+    color: #7d8590;
+}
+
+#barraUbicacion a {
+    color: #7d8590;
+}
+
+/* ---------- Formularios ---------- */
+form {
+    background-color: #1a1e27;
+    max-width: 400px;
+    padding: 20px 25px;
+    border: 1px solid #2c323e;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #a0a6b1;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px;
+    margin-top: 5px;
+    background-color: #12151c;
+    color: #e4e6eb;
+    border: 1px solid #2c323e;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+/* borde dorado al escribir en un campo */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #f0b232;
+}
+
+/* ---------- Botones ---------- */
+.boton,
+input[type="submit"] {
+    display: inline-block;
+    background-color: #f0b232;
+    color: #12151c;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 18px;
+    margin-top: 10px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover,
+input[type="submit"]:hover {
+    background-color: #d99a1e;
+}
+
+/* boton rojo para borrar (paso 5) */
+.boton.borrar {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+.boton.borrar:hover {
+    background-color: #a93226;
+}
+
+/* ---------- Tabla ---------- */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1a1e27;
+    border: 1px solid #2c323e;
+}
+
+.tabla th {
+    background-color: #0b0d12;
+    color: #f0b232;
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabla td {
+    padding: 12px;
+    border-top: 1px solid #2c323e;
+}
+
+.tabla tr:hover td {
+    background-color: #222734;
+}
+
+/* colores de las facciones */
+.alliance {
+    color: #4a90e2;
+    font-weight: bold;
+}
+
+.horde {
+    color: #e04848;
+    font-weight: bold;
+}
+
+/* ---------- Errores ---------- */
+.error {
+    color: #ff6b6b;
+    font-size: 13px;
+}
+
+/* ---------- Pie ---------- */
+footer {
+    background-color: #0b0d12;
+    color: #7d8590;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    border-top: 1px solid #2c323e;
+}
+
+/* ---------- Añadido en el paso 5 ---------- */
+
+/* boton con borde dorado y sin relleno (cancelar) */
+.boton.secundario {
+    background-color: transparent;
+    color: #f0b232;
+    border: 1px solid #f0b232;
+}
+
+.boton.secundario:hover {
+    background-color: #f0b232;
+    color: #12151c;
+}
+
+/* botones pequeños dentro de la tabla */
+.tabla .boton {
+    margin-top: 0;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* el boton de borrar del formulario es un input submit: le quito el dorado */
+input[type="submit"].borrar {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+input[type="submit"].borrar:hover {
+    background-color: #a93226;
+}
+
+/* separacion de los mensajes de error bajo cada campo */
+form .error {
+    display: block;
+    margin-top: 4px;
+}
+
+/* misma letra en los botones que son enlaces y en los que son input */
+.boton,
+input[type="submit"] {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* ---------- Movil ---------- */
+@media (max-width: 640px) {
+    header, #barraLogin, #barraMenu, #barraUbicacion {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    #documento > div:not([id]) {
+        padding: 0 15px 20px 15px;
+    }
+
+    #barraLogin {
+        text-align: left;
+    }
+
+    .tabla {
+        display: block;
+        overflow-x: auto;
+    }
+}

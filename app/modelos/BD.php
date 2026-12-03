@@ -29,7 +29,7 @@ class BD {
             // si la conexion da error mostramos el numero y mensaje de error y paramos con exit
             if ($conexion->connect_errno) {
 
-                echo "ERROR al conectar nº {$conexion->connect_errno}: {$conexion->connect_errno}";
+                echo "ERROR al conectar nº {$conexion->connect_errno}: {$conexion->connect_error}";
                 exit;
             }
 

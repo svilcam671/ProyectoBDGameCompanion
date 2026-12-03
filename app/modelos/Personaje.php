@@ -1,6 +1,4 @@
 <?php
-// cargamos la clase BD
-require_once __DIR__ . "/BD.php";
 
 /**
  * Clase personaje con las operaciones CRUD para obtener, crear, actualizar y borrar personajes
