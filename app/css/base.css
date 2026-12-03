@@ -1,0 +1,357 @@
+/* ---------- estilos generales de la pagina ---------- */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #12151c;
+    color: #e4e6eb;
+}
+
+a {
+    color: #f0b232;
+}
+
+h2 {
+    color: #f0b232;
+    margin-top: 30px;
+}
+
+/* contenedor para centrar el contenido con un ancho maximo */
+.contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* ---------- estructura para que el pie quede siempre abajo ---------- */
+
+/* el documento ocupa como minimo toda la altura de la ventana y pone sus partes en columna */
+#documento {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* el contenido ocupa todo el espacio que sobra y asi empuja el pie hacia abajo */
+#contenido {
+    flex: 1;
+    padding-bottom: 30px;
+}
+
+/* ---------- cabecera con el nombre de la aplicacion y el login ---------- */
+header {
+    background-color: #0b0d12;
+}
+
+/* pongo el nombre a la izquierda y el login a la derecha */
+header .contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+/* nombre de la aplicacion */
+#titulo {
+    color: #f0b232;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+#barraLogin {
+    font-size: 14px;
+    color: #a0a6b1;
+}
+
+#barraLogin a {
+    color: #f0b232;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 12px;
+}
+
+#barraLogin a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- menu de navegacion debajo de la cabecera ---------- */
+#barraMenu {
+    background-color: #1a1e27;
+    border-top: 1px solid #2c323e;
+    border-bottom: 3px solid #f0b232;
+}
+
+/* enlaces del menu, con una linea dorada debajo al pasar el raton */
+#barraMenu a {
+    display: inline-block;
+    color: #e4e6eb;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 12px 15px;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+}
+
+#barraMenu a:first-child {
+    margin-left: -15px;
+}
+
+#barraMenu a:hover {
+    color: #f0b232;
+    border-bottom-color: #f0b232;
+}
+
+/* ---------- contenido centrado ---------- */
+
+/* centro los titulos, los textos y los botones del contenido */
+#contenido {
+    text-align: center;
+}
+
+/* ---------- formularios ---------- */
+/* el formulario centrado en la pagina pero con el texto de dentro a la izquierda */
+form {
+    text-align: left;
+    margin: 20px auto 0 auto;
+    background-color: #1a1e27;
+    max-width: 400px;
+    padding: 20px 25px;
+    border: 1px solid #2c323e;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #a0a6b1;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px;
+    margin-top: 5px;
+    background-color: #12151c;
+    color: #e4e6eb;
+    border: 1px solid #2c323e;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+/* borde dorado en el campo en el que se esta escribiendo */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #f0b232;
+}
+
+/* ---------- botones ---------- */
+
+/* los enlaces con clase boton y los input submit se ven igual */
+.boton,
+input[type="submit"] {
+    display: inline-block;
+    background-color: #f0b232;
+    color: #12151c;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 18px;
+    margin-top: 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover,
+input[type="submit"]:hover {
+    background-color: #d99a1e;
+}
+
+/* boton rojo para borrar */
+.boton.borrar,
+input[type="submit"].borrar {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+.boton.borrar:hover,
+input[type="submit"].borrar:hover {
+    background-color: #a93226;
+}
+
+/* boton solo con el borde dorado para cancelar */
+.boton.secundario {
+    background-color: transparent;
+    color: #f0b232;
+    border: 1px solid #f0b232;
+}
+
+.boton.secundario:hover {
+    background-color: #f0b232;
+    color: #12151c;
+}
+
+/* ---------- tabla de personajes ---------- */
+/* la tabla ocupa todo el ancho del contenedor con el texto a la izquierda */
+.tabla {
+    text-align: left;
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: #1a1e27;
+    border: 1px solid #2c323e;
+}
+
+.tabla th {
+    background-color: #0b0d12;
+    color: #f0b232;
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabla td {
+    padding: 12px;
+    border-top: 1px solid #2c323e;
+}
+
+/* resalto la fila al pasar el raton */
+.tabla tr:hover td {
+    background-color: #222734;
+}
+
+/* los botones de la tabla mas pequeños */
+.tabla .boton {
+    margin-top: 0;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* colores de las facciones */
+.alliance {
+    color: #4a90e2;
+    font-weight: bold;
+}
+
+.horde {
+    color: #e04848;
+    font-weight: bold;
+}
+
+/* ---------- mensajes de error ---------- */
+.error {
+    display: block;
+    margin-top: 4px;
+    color: #ff6b6b;
+    font-size: 13px;
+}
+
+/* ---------- pie de pagina ---------- */
+footer {
+    background-color: #0b0d12;
+    color: #7d8590;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    border-top: 1px solid #2c323e;
+}
+
+/* ---------- movil ---------- */
+@media (max-width: 640px) {
+
+    /* el nombre y el login uno debajo del otro y centrados */
+    header .contenedor {
+        justify-content: center;
+        text-align: center;
+    }
+
+    #titulo {
+        font-size: 24px;
+    }
+
+    #barraMenu .contenedor {
+        text-align: center;
+    }
+
+    #barraMenu a:first-child {
+        margin-left: 0;
+    }
+
+    /* en el movil la tabla se convierte en tarjetas, una por personaje */
+
+    /* quito el aspecto de tabla para que cada fila y cada celda vayan una debajo de otra */
+    /* el tbody tambien hace falta porque el navegador lo añade solo dentro de la tabla */
+    .tabla,
+    .tabla tbody,
+    .tabla tr,
+    .tabla td {
+        display: block;
+    }
+
+    .tabla {
+        background-color: transparent;
+        border: none;
+    }
+
+    /* oculto la fila con los titulos de las columnas */
+    .tabla .cabeceraTabla {
+        display: none;
+    }
+
+    /* cada personaje es una tarjeta */
+    .tabla tr {
+        background-color: #1a1e27;
+        border: 1px solid #2c323e;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        padding: 10px 15px;
+    }
+
+    /* cada dato en una linea, sin bordes */
+    .tabla td {
+        border: none;
+        padding: 5px 0;
+    }
+
+    /* delante de cada dato pongo el titulo de la columna, que saco del atributo data-titulo */
+    .tabla td[data-titulo]::before {
+        content: attr(data-titulo) ": ";
+        color: #a0a6b1;
+        font-weight: normal;
+        font-size: 14px;
+    }
+
+    /* el nombre del personaje mas grande y sin titulo delante */
+    .tabla td[data-titulo="Nombre"] {
+        font-size: 18px;
+        font-weight: bold;
+        color: #f0b232;
+    }
+
+    .tabla td[data-titulo="Nombre"]::before {
+        content: "";
+    }
+
+    /* quito el resaltado al pasar el raton, en el movil no hace falta */
+    .tabla tr:hover td {
+        background-color: transparent;
+    }
+
+    /* los botones de la tarjeta con un poco de separacion arriba */
+    .tabla .acciones {
+        padding-top: 10px;
+    }
+}

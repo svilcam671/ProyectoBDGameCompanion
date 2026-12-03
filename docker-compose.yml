@@ -1,0 +1,77 @@
+# Nombre del proyecto. Docker lo usa como prefijo de contenedores, red y volumen.
+name: game-companion
+
+services:
+  # ---------------------------------------------------------------------------
+  # SERVICIO WEB: PHP + Apache. Es la aplicación que ve el usuario.
+  # ---------------------------------------------------------------------------
+  web:
+    # se construye la imagen a partir de un dockerfile
+    build:
+      # carpeta raiz del proyecto (contexto del build)
+      context: .
+      # ruta del dockerfile
+      dockerfile: docker/php/Dockerfile
+    # publico el puerto 80 del contenedor (apache) en el 8080 de mi equipo -> http://localhost:8080
+    ports:
+      - "8080:80"
+    # variables de entorno creadas en el contenedor web
+    environment:
+      # nombre del servicio de la base de datos, docker busca la ip de ese contenedor automaticamente
+      DB_HOST: db
+      DB_NAME: game_companion
+      # tienen que coincidir con MYSQL_DATABASE, MYSQL_USER y MYSQL_PASSWORD del servicio db
+      DB_USER: usuario
+      DB_PASSWORD: usuario1234
+    # controlar el orden de arranque esperando a que la base de datos este funcionando correctamente
+    depends_on:
+      db:
+        condition: service_healthy
+    # si el contenedor se cae docker lo levanta solo a no ser que se pare manualmente
+    restart: unless-stopped
+    # conecta el contenedor a la red backend
+    networks:
+      - backend
+
+  # ------------------------------------------------------------
+  # SERVICIO DB: MySQL (base de datos)
+  # ------------------------------------------------------------
+  db:
+    build:
+      # raiz del proyecto
+      context: .
+      # ruta del dockerfile
+      dockerfile: docker/db/Dockerfile
+    # variables de la imagen oficial de mysql que se leen al arrancar la primera vez
+    environment:
+      # contraseña del root
+      MYSQL_ROOT_PASSWORD: root1234
+      # crea la base de datos
+      MYSQL_DATABASE: game_companion
+      # crea un usuario normal con una contraseña y permisos totales sobre la base de datos
+      MYSQL_USER: usuario
+      MYSQL_PASSWORD: usuario1234
+    # creamos un volumen para guardar los datos y no se pierdan
+    volumes:
+      - db_data:/var/lib/mysql
+    # comprobacion de que la base de datos funciona
+    healthcheck:
+      # comando para hacer la comprobacion, mysqladmin ping comprueba que el servidor mysql acepta conexiones
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      # comprueba cada 5 segundos
+      interval: 5s
+      # si se tarda mas de 5 segundos da fallo
+      timeout: 5s
+      # numero de fallos seguidos antes de marcar la base de datos como unhealthy
+      retries: 20
+    restart: unless-stopped
+    networks:
+      - backend
+# declara el volumen con nombre que usa db
+volumes:
+  db_data:
+# creamos una red virtual backend, se declara por claridad porque realmente se hace automaticamente de forma interna
+networks:
+  backend:
+    # bridge para contenedores de una misma maquina
+    driver: bridge
