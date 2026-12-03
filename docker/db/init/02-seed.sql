@@ -25,16 +25,16 @@ INSERT INTO clases (nombre) VALUES
 
 -- insertamos las razas disponibles de cada faccion en la tabla de razas
 INSERT INTO razas (nombre, faccion) VALUES
-    ('Human',            'Alliance'),
-    ('Dwarf',            'Alliance'),
-    ('Gnome',            'Alliance'),
-    ('Night Elf',        'Alliance'),
-    ('Skyborne',         'Alliance'),
-    ('Orc',              'Horde'),
-    ('Undead',           'Horde'),
-    ('Tauren',           'Horde'),
-    ('Troll',            'Horde'),
-    ('Skyborne',         'Horde');
+    ('Human', 'Alliance'),
+    ('Dwarf','Alliance'),
+    ('Gnome', 'Alliance'),
+    ('Night Elf','Alliance'),
+    ('Skyborne', 'Alliance'),
+    ('Orc', 'Horde'),
+    ('Undead','Horde'),
+    ('Tauren', 'Horde'),
+    ('Troll', 'Horde'),
+    ('Skyborne', 'Horde');
 
 -- insertamos en la tabla de usuarios un usuario de prueba (sergio 1234)
 INSERT INTO usuarios (nombre, email, password_hash) VALUES
@@ -43,4 +43,4 @@ INSERT INTO usuarios (nombre, email, password_hash) VALUES
 -- insertamos dos personajes de prueba en la tabla de personajes
 INSERT INTO personajes (usuario_id, nombre, apellido, raza_id, clase_id, ruleset_id, nivel) VALUES
     (1, 'Klys', 'Pendragon', 1, 2, 2, 60),
-    (1, 'Klys', 'Nouzen',    4, 3, 2, 60);
+    (1, 'Klys', 'Nouzen', 4, 3, 2, 60);

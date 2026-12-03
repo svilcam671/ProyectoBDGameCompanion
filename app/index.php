@@ -1,24 +1,30 @@
 <?php
-// prueba temporal de los modelos
-require_once __DIR__ . '/modelo/Usuario.php';
-require_once __DIR__ . '/modelo/Catalogo.php';
-require_once __DIR__ . '/modelo/Personaje.php';
 
-$usuarios   = new Usuario();
-$catalogo   = new Catalogo();
-$personajes = new Personaje();
+session_start();
 
-$sergio = $usuarios->buscarNombre("Sergio");
+require_once __DIR__ . '/controladores/AutenticacionControlador.php';
+require_once __DIR__ . '/controladores/PersonajeControlador.php';
 
-echo "<pre>";
-echo "== Usuario Sergio ==\n";
-print_r($sergio);
-echo "\n== Razas ==\n";
-print_r($catalogo->obtenerRazas());
-echo "\n== Clases ==\n";
-print_r($catalogo->obtenerClases());
-echo "\n== Rulesets ==\n";
-print_r($catalogo->obtenerRulesets());
-echo "\n== Personajes de Sergio ==\n";
-print_r($personajes->obtenerPersonajesUsuario($sergio["id"]));
-echo "</pre>";
+$accion = isset($_GET["accion"]) ? $_GET["accion"] : "personajes";
+
+switch ($accion) {
+    case "login":
+        $controlador = new AutenticacionControlador();
+        $controlador->login();
+        break;
+
+    case "registro":
+        $controlador = new AutenticacionControlador();
+        $controlador->registro();
+        break;
+
+    case "logout":
+        $controlador = new AutenticacionControlador();
+        $controlador->logout();
+        break;
+
+    default:
+        $controlador = new PersonajeControlador();
+        $controlador->lista();
+        break;
+}
