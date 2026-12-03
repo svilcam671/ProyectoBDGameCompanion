@@ -18,10 +18,10 @@ class Usuario {
     }
 
     /**
-     * Funcion para buscar usuarios por su nombre de usuario en la base de datos
+     * Funcion para buscar un usuario por su nombre de usuario en la base de datos
      *
      * @param string $nombre recibe una cadena con el nombre de usuario
-     * @return array|null devuelve un array con los usuarios encontrados o null
+     * @return array|null devuelve un array asociativo con los datos del usuario o null si no existe
      */
     public function buscarNombre(string $nombre): ?array {
 
@@ -37,7 +37,7 @@ class Usuario {
         // recuperamos el resultado
         $consulta = $sentencia->get_result();
 
-        // guardamos el resultado de la consulta en un array asociativo
+        // guardamos la fila del usuario en un array asociativo (null si no hay ninguna)
         $fila = $consulta->fetch_assoc();
 
         // devolvemos el resultado
@@ -45,21 +45,26 @@ class Usuario {
     }
 
     /**
-     * Comprueba que existe un usuario con ese nombre y que la contraseña es correcta
+     * Funcion para comprobar si un usuario es valido, es decir, que existe el nombre de usuario y la contraseña es correcta
      *
-     * @param string $nombre nombre de usuario
-     * @param string $contrasenia contraseña sin cifrar que llega del formulario
-     * @return boolean true si existe el usuario y la contraseña es correcta, false en otro caso
+     * @param string $nombre cadena con el nombre de usuario
+     * @param string $contrasenia cadena con la contraseña sin cifrar que llega del formulario
+     * @return boolean devuelve true si existe el usuario y la contraseña es correcta, false de lo contrario
      */
     public function esValido(string $nombre, string $contrasenia): bool {
+
+        // busco el usuario por su nombre
         $usuario = $this->buscarNombre($nombre);
 
+        // si no existe el usuario devuelvo false
         if ($usuario === null)
             return false;
 
+        // compruebo la contraseña con password_verify, que compara la contraseña escrita con el hash guardado en la base de datos
         if (!password_verify($contrasenia, $usuario["password_hash"]))
             return false;
 
+        // si llega aqui el usuario es valido
         return true;
     }
 

@@ -33,9 +33,9 @@ CREATE TABLE clases (
 
 -- creamos la tabla para las razas disponibles
 -- id entero clave primaria con autoincremento
--- nombre cadena de hasta 30 caracteres que no puede ser null y es unique
+-- nombre cadena de hasta 30 caracteres que no puede ser null (no es unique por si solo)
 -- faccion enum (para que solo se pueda tener uno de los dos valores que son las facciones del juego) y no puede ser null
--- unique de nombre y faccion para permitir que la raza neutral pueda ser de ambas facciones
+-- unique compuesto de nombre y faccion para que la misma raza pueda estar en las dos facciones (skyborne) pero no repetida en la misma
 CREATE TABLE razas (
     id      INT AUTO_INCREMENT PRIMARY KEY,
     nombre  VARCHAR(30) NOT NULL,

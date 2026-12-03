@@ -1,40 +1,27 @@
 <?php
 
+// incluyo la cabecera con la autocarga de clases, la plantilla, la sesion y el objeto acceso
 include_once(dirname(__FILE__) . "/../../cabecera.php");
+
 //controlador
-$barra = [
-    [
-        "TEXTO" => "Inicio",
-        "ENLACE" => "/index.php",
-        "ADICIONAL" => " >> "
-    ],
-    [
-        "TEXTO" => "Mis personajes",
-        "ENLACE" => "/aplicacion/personajes/index.php",
-        "ADICIONAL" => " >> "
-    ],
-    [
-        "TEXTO" => "Modificar personaje",
-        "ADICIONAL" => " >> "
-    ]
-];
 
 // recojo el id del personaje que llega por la url
 $id = isset($_GET["id"]) ? intval($_GET["id"]) : 0;
 
-// guardo la direccion de la pagina visitada
+// guardo la direccion de esta pagina para volver a ella despues de iniciar sesion
 $_SESSION["paginaActual"] = "/aplicacion/personajes/modificarPersonaje.php?id=$id";
 
-// si no hay un usuario conectado redirecciono a la pagina del login
+// si no hay ningun usuario conectado le mando a la pagina de login
 if (!$acceso->hayUsuario()) {
     header("Location: /aplicacion/acceso/login.php");
     exit;
 }
 
-// cargo las razas, clases y rulesets para los desplegables
-// los guardo en arrays con el id como clave para poder validar con validaRango
+// recojo las razas, clases y rulesets de la base de datos para los desplegables
 $catalogo = new Catalogo();
 
+// guardo cada lista en un array con el id como clave y el nombre como valor
+// asi lo uso para mostrar las opciones del select y para validar con validaRango
 $razas = [];
 foreach ($catalogo->obtenerRazas() as $raza) {
     $razas[$raza["id"]] = $raza["nombre"] . " (" . $raza["faccion"] . ")";
@@ -52,7 +39,7 @@ foreach ($catalogo->obtenerRulesets() as $ruleset) {
 
 $personajes = new Personaje();
 
-// busco el personaje (solo lo encuentra si es del usuario conectado)
+// busco el personaje, solo lo encuentra si pertenece al usuario conectado
 $personaje = $personajes->obtenerPersonaje($id, $acceso->getId());
 
 // si no existe o es de otro usuario muestro la pagina de error
@@ -61,7 +48,7 @@ if ($personaje === null) {
     exit;
 }
 
-// arrays para errores y datos del formulario, con los datos actuales del personaje
+// array para los errores de cada campo y array con los datos del formulario, con los datos actuales del personaje
 $errores = [];
 $datos = [
     "nombre" => $personaje["nombre"],
@@ -75,19 +62,19 @@ $datos = [
 // compruebo si se ha pulsado el boton de guardar
 if (isset($_POST["guardar"])) {
 
-    // nombre: obligatorio y de 30 caracteres como maximo
+    // recojo el nombre y compruebo que no este vacio y que no tenga mas de 30 caracteres
     $datos["nombre"] = isset($_POST["nombre"]) ? trim($_POST["nombre"]) : "";
     if ($datos["nombre"] == "" || !validaCadena($datos["nombre"], 30, "")) {
         $errores["nombre"] = "* El nombre es obligatorio y no puede tener más de 30 caracteres";
     }
 
-    // apellido: obligatorio y de 30 caracteres como maximo
+    // recojo el apellido y compruebo lo mismo que con el nombre
     $datos["apellido"] = isset($_POST["apellido"]) ? trim($_POST["apellido"]) : "";
     if ($datos["apellido"] == "" || !validaCadena($datos["apellido"], 30, "")) {
         $errores["apellido"] = "* El apellido es obligatorio y no puede tener más de 30 caracteres";
     }
 
-    // raza, clase y ruleset: tienen que ser uno de los que hay en la base de datos
+    // recojo la raza, clase y ruleset como enteros y compruebo que el id sea una clave de su array (que exista en la base de datos)
     $datos["raza_id"] = isset($_POST["raza_id"]) ? intval($_POST["raza_id"]) : 0;
     if (!validaRango($datos["raza_id"], $razas, 2)) {
         $errores["raza_id"] = "* Selecciona una raza válida";
@@ -103,15 +90,14 @@ if (isset($_POST["guardar"])) {
         $errores["ruleset_id"] = "* Selecciona un ruleset válido";
     }
 
-    // nivel: entero entre 1 y 60
+    // recojo el nivel como entero y compruebo que este entre 1 y 60, si no validaEntero le pone 1
     $datos["nivel"] = isset($_POST["nivel"]) ? intval($_POST["nivel"]) : 1;
     if (!validaEntero($datos["nivel"], 1, 60, 1)) {
         $errores["nivel"] = "* El nivel debe estar entre 1 y 60";
     }
 
-        // si no hay errores guardo los cambios y vuelvo a la lista
+    // si no hay errores guardo los cambios del personaje y vuelvo a la lista
     if (!$errores) {
-
         $personajes->modificarPersonaje($id, $acceso->getId(), $datos);
 
         header("Location: /aplicacion/personajes/index.php");
@@ -123,29 +109,45 @@ if (isset($_POST["guardar"])) {
 inicioCabecera("Modificar personaje");
 cabecera();
 finCabecera();
-inicioCuerpo("Modificar personaje", $barra);
+inicioCuerpo();
 cuerpo($id, $datos, $errores, $razas, $clases, $rulesets);  //llamo a la vista
 finCuerpo();
 // **********************************************************
 
 //vista
-function cabecera()
-{
+
+/**
+ * Funcion para añadir cosas al head de la pagina, en esta pagina no hace falta nada
+ *
+ * @return void
+ */
+function cabecera() {
 
 }
 
-//vista
-function cuerpo(int $id, array $datos, array $errores, array $razas, array $clases, array $rulesets)
-{
+/**
+ * Funcion que muestra el formulario para modificar un personaje con sus datos actuales
+ *
+ * @param integer $id entero con el id del personaje que se modifica
+ * @param array $datos array con los datos del formulario
+ * @param array $errores array con los errores de cada campo
+ * @param array $razas array con las razas, el id como clave y el nombre como valor
+ * @param array $clases array con las clases, el id como clave y el nombre como valor
+ * @param array $rulesets array con los rulesets, el id como clave y el nombre como valor
+ * @return void
+ */
+function cuerpo(int $id, array $datos, array $errores, array $razas, array $clases, array $rulesets) {
 ?>
     <h2>Modificar personaje</h2>
+    <!-- paso otra vez el id en la url para saber que personaje es al enviar el formulario -->
     <form action="modificarPersonaje.php?id=<?php echo $id ?>" method="post">
 
         <label for="nombre">Nombre</label>
         <input type="text" name="nombre" id="nombre" value="<?php echo htmlspecialchars($datos["nombre"]) ?>">
         <?php
+            // si hay error en el nombre lo muestro debajo del campo
             if (isset($errores["nombre"])) {
-                ?><small class="error"> <?php echo $errores["nombre"] ?> </small><?php
+                ?><small class="error"><?php echo $errores["nombre"] ?></small><?php
             }
         ?>
 
@@ -153,7 +155,7 @@ function cuerpo(int $id, array $datos, array $errores, array $razas, array $clas
         <input type="text" name="apellido" id="apellido" value="<?php echo htmlspecialchars($datos["apellido"]) ?>">
         <?php
             if (isset($errores["apellido"])) {
-                ?><small class="error"> <?php echo $errores["apellido"] ?> </small><?php
+                ?><small class="error"><?php echo $errores["apellido"] ?></small><?php
             }
         ?>
 
@@ -161,6 +163,7 @@ function cuerpo(int $id, array $datos, array $errores, array $razas, array $clas
         <select name="raza_id" id="raza_id">
             <option value="0">-- Elige una raza --</option>
             <?php
+                // muestro una opcion por cada raza y dejo seleccionada la que habia elegido
                 foreach ($razas as $id => $nombre) {
                     ?><option value="<?php echo $id ?>" <?php if ($datos["raza_id"] == $id) echo "selected" ?>><?php echo $nombre ?></option><?php
                 }
@@ -168,7 +171,7 @@ function cuerpo(int $id, array $datos, array $errores, array $razas, array $clas
         </select>
         <?php
             if (isset($errores["raza_id"])) {
-                ?><small class="error"> <?php echo $errores["raza_id"] ?> </small><?php
+                ?><small class="error"><?php echo $errores["raza_id"] ?></small><?php
             }
         ?>
 
@@ -183,7 +186,7 @@ function cuerpo(int $id, array $datos, array $errores, array $razas, array $clas
         </select>
         <?php
             if (isset($errores["clase_id"])) {
-                ?><small class="error"> <?php echo $errores["clase_id"] ?> </small><?php
+                ?><small class="error"><?php echo $errores["clase_id"] ?></small><?php
             }
         ?>
 
@@ -198,7 +201,7 @@ function cuerpo(int $id, array $datos, array $errores, array $razas, array $clas
         </select>
         <?php
             if (isset($errores["ruleset_id"])) {
-                ?><small class="error"> <?php echo $errores["ruleset_id"] ?> </small><?php
+                ?><small class="error"><?php echo $errores["ruleset_id"] ?></small><?php
             }
         ?>
 
@@ -206,11 +209,10 @@ function cuerpo(int $id, array $datos, array $errores, array $razas, array $clas
         <input type="number" name="nivel" id="nivel" value="<?php echo $datos["nivel"] ?>">
         <?php
             if (isset($errores["nivel"])) {
-                ?><small class="error"> <?php echo $errores["nivel"] ?> </small><?php
+                ?><small class="error"><?php echo $errores["nivel"] ?></small><?php
             }
         ?>
 
-        <br>
         <input type="submit" name="guardar" value="Guardar cambios">
         <a class="boton secundario" href="/aplicacion/personajes/index.php">Cancelar</a>
     </form>

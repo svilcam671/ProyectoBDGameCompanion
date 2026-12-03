@@ -6,13 +6,13 @@ services:
   # SERVICIO WEB: PHP + Apache. Es la aplicación que ve el usuario.
   # ---------------------------------------------------------------------------
   web:
-  # se contruye la imagen a partir de un dockerfile
+    # se construye la imagen a partir de un dockerfile
     build:
-      # Carpeta raiz del proyecto
+      # carpeta raiz del proyecto (contexto del build)
       context: .
       # ruta del dockerfile
       dockerfile: docker/php/Dockerfile
-    # mapeo el puerto de apache para que escuche por el 8080
+    # publico el puerto 80 del contenedor (apache) en el 8080 de mi equipo -> http://localhost:8080
     ports:
       - "8080:80"
     # variables de entorno creadas en el contenedor web
@@ -20,8 +20,9 @@ services:
       # nombre del servicio de la base de datos, docker busca la ip de ese contenedor automaticamente
       DB_HOST: db
       DB_NAME: game_companion
-      DB_USER: companion_user
-      DB_PASSWORD: companion_pass
+      # tienen que coincidir con MYSQL_DATABASE, MYSQL_USER y MYSQL_PASSWORD del servicio db
+      DB_USER: usuario
+      DB_PASSWORD: usuario1234
     # controlar el orden de arranque esperando a que la base de datos este funcionando correctamente
     depends_on:
       db:
@@ -39,7 +40,7 @@ services:
     build:
       # raiz del proyecto
       context: .
-      # ruta del dockerfiler
+      # ruta del dockerfile
       dockerfile: docker/db/Dockerfile
     # variables de la imagen oficial de mysql que se leen al arrancar la primera vez
     environment:
@@ -55,13 +56,13 @@ services:
       - db_data:/var/lib/mysql
     # comprobacion de que la base de datos funciona
     healthcheck:
-      # comando para hacer la comprobacion, hace un ping para comprobar que esta funcionando
+      # comando para hacer la comprobacion, mysqladmin ping comprueba que el servidor mysql acepta conexiones
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
       # comprueba cada 5 segundos
       interval: 5s
       # si se tarda mas de 5 segundos da fallo
       timeout: 5s
-      # numero de reintentos antes de que marque como unhealty la base de datos
+      # numero de fallos seguidos antes de marcar la base de datos como unhealthy
       retries: 20
     restart: unless-stopped
     networks:

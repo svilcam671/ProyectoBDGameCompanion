@@ -1,8 +1,13 @@
 <?php
 
+// guardo la ruta de la carpeta raiz de la aplicacion para usarla en los include
 define("RUTABASE", dirname(__FILE__));
-//define("MODO_TRABAJO","produccion"); //en "produccion o en desarrollo
-define("MODO_TRABAJO", "desarrollo"); //en "produccion o en desarrollo
+
+// modo de trabajo, en desarrollo se muestran todos los errores y en produccion ninguno
+define("MODO_TRABAJO", "desarrollo");
+//define("MODO_TRABAJO", "produccion");
+
+// pongo la zona horaria de españa
 date_default_timezone_set('Europe/Madrid');
 
 if (MODO_TRABAJO == "produccion")
@@ -10,8 +15,9 @@ if (MODO_TRABAJO == "produccion")
 else
     error_reporting(E_ALL);
 
-// autocarga de las clases que haya en /modelos
+// autocarga de clases, cuando se usa una clase se busca su fichero en la carpeta modelos y se incluye
 spl_autoload_register(function ($clase) {
+
     $fichero = RUTABASE . "/modelos/$clase.php";
 
     if (file_exists($fichero)) {
@@ -22,11 +28,12 @@ spl_autoload_register(function ($clase) {
     }
 });
 
+// incluyo la plantilla con las funciones para dibujar la pagina y la libreria de validaciones
 include(RUTABASE . "/vistas/plantilla.php");
 include(RUTABASE . "/librerias/validacion.php");
 
-// iniciamos la sesion para tener el array con los datos de la sesion
+// inicio la sesion para poder usar $_SESSION
 session_start();
 
-// objeto con el usuario conectado (se recoge de la sesion)
+// creo el objeto acceso, que recoge de la sesion el usuario conectado si lo hay
 $acceso = new Acceso();

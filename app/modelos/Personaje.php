@@ -64,7 +64,7 @@ class Personaje {
             WHERE id = ? AND usuario_id = ?"
         );
 
-        // indico que se va a sustituir la primera ? por el id de personaje y la ? por el id del usuario
+        // indico que se va a sustituir la primera ? por el id de personaje y la segunda ? por el id del usuario
         $sentencia->bind_param("ii", $id, $usuarioID);
 
         // ejecuto la consulta
@@ -73,8 +73,8 @@ class Personaje {
         // guardo los datos obtenidos por la consulta
         $consulta = $sentencia->get_result();
 
-        // devuelvo un array con los datos obtenidos
-        return $consulta->fetch_all(MYSQLI_ASSOC);
+        // devuelvo solo la fila del personaje como array asociativo, si no lo encuentra fetch_assoc devuelve null
+        return $consulta->fetch_assoc();
 
     }
 
@@ -87,7 +87,7 @@ class Personaje {
      */
     public function crearPersonaje(int $usuarioID, array $datos): bool {
 
-        // creo la senencia para insertar un nuevo personaje en la tabla de personajes con el id del usuario y los datos del personaje
+        // creo la sentencia para insertar un nuevo personaje en la tabla de personajes con el id del usuario y los datos del personaje
         $sentencia = $this->_bd->prepare(
             "INSERT INTO personajes (usuario_id, nombre, apellido, raza_id, clase_id, ruleset_id, nivel)
             VALUES (?, ?, ?, ?, ?, ?, ?)"
